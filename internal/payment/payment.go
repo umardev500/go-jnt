@@ -58,55 +58,55 @@ func WaitForActivation(
 		return nil
 	}
 
+	// log.Info().
+	// 	Str("staffNo", cfg.StaffNo).
+	// 	Str("user", user.Name).
+	// 	Msg("Payment required to activate this app.")
+
+	// log.Info().
+	// 	Msg("Scan the QR code below to complete payment and activate your app.")
+
+	// log.Info().
+	// 	Msg("QR code opened in a new window.")
+
+	// if err := openQRIS(qrisPath); err != nil {
+	// 	log.Warn().
+	// 		Err(err).
+	// 		Msg("Failed to open QR code")
+	// }
+
+	// log.Info().Msg("Press ENTER after you have completed the payment...")
+
+	// if !scanner.Scan() {
+	// 	return fmt.Errorf("failed to read user input")
+	// }
+
+	// if err := notifyAdminPaymentSubmitted(user); err != nil {
+	// 	log.Error().
+	// 		Err(err).
+	// 		Msg("Failed to notify admin about payment submission")
+	// }
+
+	// // Payment has been submitted.
+	// if err := whatsapp.SendNotification(
+	// 	user.Phone,
+	// 	paymentSubmittedMessage(user.Name),
+	// ); err != nil {
+	// 	log.Error().
+	// 		Err(err).
+	// 		Msg("Failed to send payment waiting notification")
+	// }
+
 	log.Info().
-		Str("staffNo", cfg.StaffNo).
 		Str("user", user.Name).
-		Msg("Payment required to activate this app.")
+		Msg("Application is running. Waiting for activation...")
 
-	log.Info().
-		Msg("Scan the QR code below to complete payment and activate your app.")
-
-	log.Info().
-		Msg("QR code opened in a new window.")
-
-	if err := openQRIS(qrisPath); err != nil {
-		log.Warn().
-			Err(err).
-			Msg("Failed to open QR code")
-	}
-
-	log.Info().Msg("Press ENTER after you have completed the payment...")
-
-	if !scanner.Scan() {
-		return fmt.Errorf("failed to read user input")
-	}
-
-	if err := notifyAdminPaymentSubmitted(user); err != nil {
-		log.Error().
-			Err(err).
-			Msg("Failed to notify admin about payment submission")
-	}
-
-	// Payment has been submitted.
-	if err := whatsapp.SendNotification(
-		user.Phone,
-		paymentSubmittedMessage(user.Name),
-	); err != nil {
-		log.Error().
-			Err(err).
-			Msg("Failed to send payment waiting notification")
-	}
-
-	log.Info().
-		Str("user", user.Name).
-		Msg("Waiting for payment confirmation...")
-
-	// Keep checking until payment is confirmed.
+	// Keep checking until activation is approved.
 	for {
 		if isApproved() {
 			log.Info().
 				Str("user", user.Name).
-				Msg("Payment confirmed. App activated.")
+				Msg("Activation confirmed. Application is ready.")
 
 			// Notify user.
 			if err := whatsapp.SendNotification(
@@ -115,6 +115,7 @@ func WaitForActivation(
 			); err != nil {
 				log.Error().
 					Err(err).
+					Str("user", user.Name).
 					Msg("Failed to send payment confirmation notification")
 			}
 
@@ -122,6 +123,7 @@ func WaitForActivation(
 			if err := notifyAdminPaymentConfirmed(user); err != nil {
 				log.Error().
 					Err(err).
+					Str("user", user.Name).
 					Msg("Failed to notify admin")
 			}
 
